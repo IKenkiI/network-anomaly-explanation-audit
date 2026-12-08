@@ -1,9 +1,30 @@
-# Network anomaly explanation audit
+# Topic 15 — Offline network-classifier explanation audit
 
-This package accompanies an offline comparison of SHAP, LIME, and permutation importance for network anomaly classification.
+This package evaluates supervised random forests on archived flow tables. It contains no trained model, endpoint identifiers, packet payloads, example traffic or live testing workflow.
 
-[Download the reproducibility archive](Topic15_XAI_Reproducibility.zip). It contains the analysis code, aggregate results, bibliography checks, and instructions for running the analysis. Start with `README.md` inside the archive. Obtain the input datasets from the sources listed in `DATA_SOURCES.md` inside the archive.
+## Input files
 
-The MIT license applies to the code. The source datasets retain their respective terms.
+Keep these five files in a private directory. The dataset sources and terms are documented in [DATA_SOURCES.md](DATA_SOURCES.md). The precise SHA-256 hashes appear under `cohorts.inputs` in the supplied results. Original data remain under their providers' terms.
 
-SHA-256 of the published ZIP: `02c605b4dada972947f35fce6be86f1744bb7b94a90769c9acd16de520635c92`
+- `CICIDS2017_improved.zip`
+- `UNSW-NB15_1.csv`, `UNSW-NB15_2.csv`, `UNSW-NB15_3.csv`, `UNSW-NB15_4.csv`
+
+## Reproduce
+
+Use Python 3.12 and install the versions in `requirements.txt`. Then run this command from the repository directory, supplying your data folder and an empty private working directory.
+
+```sh
+python -B run_all.py --data /path/to/datasets --private-work /path/to/private-cache --output ./results
+```
+
+Allow several minutes and about 3 GB of free storage on an Apple-silicon or equivalent workstation. The original run used an Apple M1 Pro with 16 GB memory. For the 80-case pilot, append `--pilot`. To reuse the already generated private cohorts, append `--reuse-cohorts`. The main command writes the main results, a table, a figure and the supplementary rank comparison. The UTC run timestamp varies on reruns. CPU and library differences can affect floating-point details.
+
+## Scope
+
+[Protocol](protocol.md) records the studies and decision rules. The title-page topic number follows the heading inside the assignment document. The external test is a fixed benchmark sample; resampling gives an uncertainty check over time blocks and does not measure variation across deployed networks. The explanation comparison uses the LIME regression component on observed neighbors and changes the feature subset only when fitting independent surrogates. It does not implement the assignment's original insertion AUC. On 8 December 2026, the author reported that the manual review agreed with the automated checks. Expert ratings, inter-reviewer agreement and analyst-trust measurements remain pending.
+
+The tables and plots can be inspected without rerunning model training. See [LICENSE-CODE.txt](LICENSE-CODE.txt) for original scripts and [DATA_SOURCES.md](DATA_SOURCES.md) for the original data.
+
+## Supplementary rank comparison
+
+The follow-up audit compares TreeSHAP with grouped permutation importance for 12 model fits on the same 128 held-out source rows. The procedure reports median Spearman and top-five Jaccard agreement. See `results/ranking_audit.json` and `results/ranking_audit_by_seed.csv`. This is a retrospective diagnostic. The original experiment is documented in `protocol.md`.

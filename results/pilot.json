@@ -1,0 +1,236 @@
+{
+  "pilot": true,
+  "cohorts": {
+    "inputs": {
+      "CICIDS2017_improved.zip": {
+        "sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+        "bytes": 343549013
+      },
+      "UNSW-NB15_1.csv": {
+        "sha256": "7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511",
+        "bytes": 168979718
+      },
+      "UNSW-NB15_2.csv": {
+        "sha256": "6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8",
+        "bytes": 165221021
+      },
+      "UNSW-NB15_3.csv": {
+        "sha256": "ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640",
+        "bytes": 154588103
+      },
+      "UNSW-NB15_4.csv": {
+        "sha256": "cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a",
+        "bytes": 97588754
+      }
+    },
+    "cic": {
+      "eligible_before_cleaning": 1716373,
+      "unique_after_cleaning": 1706359,
+      "attempted_excluded": 11979
+    },
+    "unsw": {
+      "eligible_before_cleaning": 2540047,
+      "unique_after_cleaning": 1979513
+    },
+    "cohorts": {
+      "train": {
+        "n": 49000,
+        "positive": 10306,
+        "time_blocks": 18
+      },
+      "calibrate": {
+        "n": 1000,
+        "positive": 218,
+        "time_blocks": 18
+      },
+      "source_test": {
+        "n": 29959,
+        "positive": 14071,
+        "time_blocks": 17
+      },
+      "target_test": {
+        "n": 49960,
+        "positive": 1672,
+        "time_blocks": 51
+      },
+      "pilot_source": {
+        "n": 40,
+        "positive": 22,
+        "time_blocks": 11
+      },
+      "pilot_target": {
+        "n": 40,
+        "positive": 1,
+        "time_blocks": 24
+      }
+    }
+  },
+  "seeds": [
+    15050,
+    15051
+  ],
+  "protocol_seed": 15042,
+  "trees": 40,
+  "h1_source_anchors": 40,
+  "h1": {
+    "runs": 2,
+    "two_or_more": 2,
+    "median_spearman": 0.6685013201750863,
+    "median_top5_jaccard": 0.6666666666666666,
+    "metadata_count_each": [
+      4,
+      3
+    ]
+  },
+  "h2": {
+    "mean": -0.04999999999999993,
+    "ci95": [
+      -0.04999999999999993,
+      -0.04999999999999993
+    ],
+    "t": null,
+    "p": 0.0,
+    "dz": null,
+    "shapiro_p": 1.0,
+    "block": {
+      "blocks": 24,
+      "ci95": [
+        -0.13157894736842105,
+        0.0
+      ],
+      "p_signflip": 0.5041247937603119
+    },
+    "oov_by_category": {
+      "address": 1.0,
+      "port": 0.7375
+    }
+  },
+  "h3": {
+    "n": 40,
+    "anchors": 12,
+    "shap_auc": 0.9386486116790659,
+    "lime_auc": 0.9301895506612091,
+    "delta": 0.008459061017856739,
+    "blocks": {
+      "blocks": 11,
+      "ci95": [
+        0.00034086895838546184,
+        0.013852369484570488
+      ],
+      "p_signflip": 0.13339333033348333
+    },
+    "curves": {
+      "shap": [
+        0.4829968934562692,
+        0.8167892549783504,
+        0.9840302771947051,
+        0.9834341497128261,
+        0.9838635728674353,
+        0.9898530917301638,
+        0.9845662092671702,
+        0.9856299608630907,
+        0.9854483611798107,
+        0.9854483611798109
+      ],
+      "lime": [
+        0.4829968934562692,
+        0.8346769252100336,
+        0.8475383537168047,
+        0.984977229647772,
+        0.9961279410371391,
+        0.9958771167069042,
+        0.996488172716429,
+        0.996349228417948,
+        0.9854483611798107,
+        0.9854483611798109
+      ]
+    },
+    "max_shap_additivity_error": 9.43689570931383e-16,
+    "lime_neighbourhood_fit_r2": 0.3852930626123931,
+    "rank_correlation": 0.65
+  },
+  "holm_p": {
+    "h2": 0.0,
+    "h3": 0.13339333033348333
+  },
+  "runs": [
+    {
+      "seed": 15050,
+      "metadata": {
+        "unsw": {
+          "accuracy": 0.975,
+          "balanced_accuracy": 0.5,
+          "average_precision": 0.025,
+          "roc_auc": 0.28205128205128205
+        },
+        "cic": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        }
+      },
+      "behavior": {
+        "unsw": {
+          "accuracy": 0.925,
+          "balanced_accuracy": 0.47435897435897434,
+          "average_precision": 0.025,
+          "roc_auc": 0.358974358974359
+        },
+        "cic": {
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.8535353535353536,
+          "average_precision": 0.964070074134135,
+          "roc_auc": 0.9595959595959596
+        }
+      }
+    },
+    {
+      "seed": 15051,
+      "metadata": {
+        "unsw": {
+          "accuracy": 0.975,
+          "balanced_accuracy": 0.5,
+          "average_precision": 0.025,
+          "roc_auc": 0.08974358974358976
+        },
+        "cic": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        }
+      },
+      "behavior": {
+        "unsw": {
+          "accuracy": 0.925,
+          "balanced_accuracy": 0.47435897435897434,
+          "average_precision": 0.025,
+          "roc_auc": 0.33333333333333337
+        },
+        "cic": {
+          "accuracy": 0.825,
+          "balanced_accuracy": 0.8308080808080808,
+          "average_precision": 0.9665767586261136,
+          "roc_auc": 0.962121212121212
+        }
+      }
+    }
+  ],
+  "environment": {
+    "date_utc": "2026-12-04T16:26:30.994941+00:00",
+    "machine": "arm64",
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "shap": "0.48.0",
+      "lime": "0.2.0.1",
+      "pyarrow": "20.0.0",
+      "matplotlib": "3.10.8"
+    }
+  }
+}

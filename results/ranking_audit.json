@@ -1,0 +1,16 @@
+{
+  "anchors": 128,
+  "positive": 61,
+  "runs": 12,
+  "repetitions": 24,
+  "metric": "balanced_accuracy",
+  "spearman_median": 0.7411726691705005,
+  "spearman_range": [
+    0.676587614893994,
+    0.8582639188933072
+  ],
+  "undefined_correlations": 0,
+  "jaccard_median": 0.6666666666666666,
+  "metadata_shap_at_least_two": 12,
+  "metadata_permutation_at_least_two": 12
+}
