@@ -59,7 +59,8 @@ def run(private, output, pilot=False):
                       cal.sample(n=12 if pilot else 100, random_state=SEED + 11),
                       source if pilot else source.sample(n=min(12000, len(source)), random_state=SEED + 12),
                       small=pilot)
-    ordered = sorted([('h2', h2['p']), ('h3', h3['blocks']['p_signflip'])], key=lambda x: x[1])
+    h3_primary = h3['insertion_deletion']['insertion']['paired_blocks']
+    ordered = sorted([('h2', h2['p']), ('h3', h3_primary['p_signflip'])], key=lambda x: x[1])
     corrected = {}
     for i, (label, p_value) in enumerate(ordered):
         corrected[label] = min(1.0, max((2 - i) * p_value, *corrected.values())) if corrected else min(1., 2*p_value)

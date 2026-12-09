@@ -15,27 +15,32 @@ from statistics import mean
 
 def create_figure(folder):
     result = json.loads((folder / 'results.json').read_text())
-    measures = ['accuracy', 'balanced_accuracy', 'average_precision']
-    labels = ['Accuracy', 'Balanced\naccuracy', 'Average\nprecision']
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.25), layout='constrained')
-    first, second = axes
-    x = np.arange(len(measures))
-    for index, (arm, label, color) in enumerate([
-        ('metadata', 'With metadata', '#31567f'), ('behavior', 'Behavior only', '#96734b')
-    ]):
-        scores = [100 * np.mean([run[arm]['unsw'][metric] for run in result['runs']])
-                  for metric in measures]
-        first.bar(x + (index - .5) * .33, scores, width=.31, label=label, color=color)
-    first.set(title='External benchmark', ylabel='Score (%)', xticks=x, xticklabels=labels, ylim=(0, 105))
-    first.legend(frameon=False, loc='upper right', fontsize=8)
+    h2 = result['h2']
+    h3 = result['h3']['insertion_deletion']
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.25), layout='constrained')
+    first, insertion, deletion = axes
+    mean = 100 * h2['mean']
+    first.axvline(0, color='#8593a2', linewidth=1)
+    for y, key, interval, color in (
+        (1, 'Training runs', h2['ci95'], '#31567f'),
+        (0, 'Time blocks', h2['block']['ci95'], '#96734b'),
+    ):
+        lo, hi = (100 * bound for bound in interval)
+        first.hlines(y, lo, hi, color=color, linewidth=2)
+        first.plot(mean, y, 'o', color=color, label=key, markersize=4)
+    first.set(title='External accuracy', xlabel='Change (percentage points)',
+              yticks=[0, 1], yticklabels=['Time blocks', 'Training runs'], ylim=(-.5, 1.5))
 
-    for method, curve in result['h3']['curves'].items():
-        second.plot(np.arange(len(curve)), curve, label={'shap': 'TreeSHAP', 'lime': 'LIME (observed)'}[method],
+    for ax, direction in ((insertion, 'insertion'), (deletion, 'deletion')):
+        for method, curve in h3[direction]['mean_curves'].items():
+            ax.plot(np.linspace(0, 1, len(curve)), curve,
+                    label={'shap': 'TreeSHAP', 'lime': 'LIME'}[method],
                     color={'shap': '#31567f', 'lime': '#96734b'}[method],
-                    linestyle={'shap': '-', 'lime': '--'}[method], marker='o', markersize=3)
-    second.set(title='Predictive utility of ranked groups', xlabel='Number of feature groups',
-               ylabel='Agreement with frozen model')
-    second.legend(frameon=False, fontsize=8, loc='lower right')
+                    linestyle={'shap': '-', 'lime': '--'}[method])
+        ax.set(title=direction.capitalize(), xlabel='Fraction added' if direction == 'insertion' else 'Fraction removed',
+               xticks=[0, .5, 1], ylim=(.4, 1.01))
+    insertion.set(ylabel='Mean class probability')
+    deletion.legend(frameon=False, fontsize=8, loc='best')
     for ax in axes:
         ax.spines[['top', 'right']].set_visible(False)
         ax.grid(axis='y', color='#dce3ee')

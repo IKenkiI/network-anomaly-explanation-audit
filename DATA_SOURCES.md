@@ -8,4 +8,4 @@ The study used [CICIDS2017_improved.zip](https://intrusion-detection.distrinet-r
 
 The [official documentation](https://research.unsw.edu.au/projects/unsw-nb15-dataset) provides the native table descriptions, academic-use terms and required citation list. The four native CSV tables were retrieved from [a pinned mirror](https://github.com/jamshaid120/UNSW_NB15-Complete-dataset/tree/161024104f19eea98b5c9aba0499a8fcb867ba1d). The archived hash manifest identifies the exact inputs. The source grants academic research use and asks users to obtain agreement for commercial use. The three additional labelled rows observed in the pinned mirror relative to the official headline count are disclosed in the paper.
 
-The package distributes the study's own aggregate counts and a download/reproduction procedure. Neither original flow data nor transformed row-level data are redistributed.
+The inputs were accessed on 4 December 2026 and retrieved again on 9 December 2026. The repository distributes aggregate outputs and a hash-checked download procedure. Neither original flow data nor transformed row-level data are redistributed.

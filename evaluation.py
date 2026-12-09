@@ -15,6 +15,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from data_prep import COMMON, ID_FIELDS, RICH, SEED
+from insertion_audit import evaluate_curves
 
 SEEDS = tuple(range(15050, 15062))
 TREES = 40
@@ -179,7 +180,10 @@ def faithfulness(train, calibration, holdout, small=False):
         curves[label] = np.stack(arms, axis=1)
     auc = {label: np.trapezoid(curve, dx=1 / len(groups), axis=1) for label, curve in curves.items()}
     delta = auc['shap'] - auc['lime']
+    insertion_deletion = evaluate_curves(teacher, test, groups, orders,
+                                        holdout['block'].to_numpy(), SEED + 15, paired_blocks)
     return {'n': len(holdout), 'anchors': len(calibration),
+            'insertion_deletion': insertion_deletion,
             'shap_auc': float(auc['shap'].mean()), 'lime_auc': float(auc['lime'].mean()),
             'delta': float(delta.mean()), 'blocks': paired_blocks(delta, holdout['block'].to_numpy(), SEED + 7),
             'curves': {label: curve.mean(axis=0).tolist() for label, curve in curves.items()},

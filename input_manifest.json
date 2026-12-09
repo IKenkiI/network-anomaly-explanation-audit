@@ -1,0 +1,27 @@
+{
+  "CICIDS2017_improved.zip": {
+    "sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+    "bytes": 343549013,
+    "url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CICIDS2017_improved.zip"
+  },
+  "UNSW-NB15_1.csv": {
+    "sha256": "7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511",
+    "bytes": 168979718,
+    "url": "https://media.githubusercontent.com/media/jamshaid120/UNSW_NB15-Complete-dataset/161024104f19eea98b5c9aba0499a8fcb867ba1d/UNSW-NB15_1.csv"
+  },
+  "UNSW-NB15_2.csv": {
+    "sha256": "6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8",
+    "bytes": 165221021,
+    "url": "https://media.githubusercontent.com/media/jamshaid120/UNSW_NB15-Complete-dataset/161024104f19eea98b5c9aba0499a8fcb867ba1d/UNSW-NB15_2.csv"
+  },
+  "UNSW-NB15_3.csv": {
+    "sha256": "ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640",
+    "bytes": 154588103,
+    "url": "https://media.githubusercontent.com/media/jamshaid120/UNSW_NB15-Complete-dataset/161024104f19eea98b5c9aba0499a8fcb867ba1d/UNSW-NB15_3.csv"
+  },
+  "UNSW-NB15_4.csv": {
+    "sha256": "cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a",
+    "bytes": 97588754,
+    "url": "https://media.githubusercontent.com/media/jamshaid120/UNSW_NB15-Complete-dataset/161024104f19eea98b5c9aba0499a8fcb867ba1d/UNSW-NB15_4.csv"
+  }
+}
