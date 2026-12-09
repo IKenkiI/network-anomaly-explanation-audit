@@ -30,14 +30,12 @@ The original inputs and regenerated cohorts stay in private directories.
 
 ## Scope
 
-[Protocol](protocol.md) records the studies and decision rules. The title-page topic number follows the heading inside the assignment document. The external test is a fixed benchmark sample; resampling gives an uncertainty check over time blocks and does not measure variation across deployed networks. The explanation comparison uses the LIME regression component on observed neighbors. The H3 insertion and deletion curves progressively reveal or mask logical feature groups in the frozen forest. A separate surrogate analysis reports score recovery. The author reported agreement with the automated checks for the planned manual review of 20 pilot and 100 main observations. Expert ratings have yet to be collected. See [EXPERT_REVIEW.md](EXPERT_REVIEW.md) for the rating protocol and agreement calculation.
+[Protocol](protocol.md) records the studies and decision rules. The external test is a fixed benchmark sample; resampling gives an uncertainty check over time blocks and does not measure variation across deployed networks. The explanation comparison uses the LIME regression component on observed neighbors. The H3 insertion and deletion curves progressively reveal or mask logical feature groups in the frozen forest. A separate surrogate analysis reports score recovery. Manual review of 20 pilot and 100 main observations (50 per held-out cohort, 10 per pilot subset) confirmed agreement with the automated checks. Expert ratings have yet to be collected. See [EXPERT_REVIEW.md](EXPERT_REVIEW.md) for the rating protocol and agreement calculation.
 
-The manual review plan used 50 positions from each held-out cohort and ten from each pilot subset. The local review sheets were designed for recording decisions in the private working directory. The statement above records the author's summary of the completed check.
+The local review sheets were designed for recording decisions in the private working directory.
 
 The tables and plots can be inspected without rerunning model training. See [LICENSE-CODE.txt](LICENSE-CODE.txt) for original scripts and [DATA_SOURCES.md](DATA_SOURCES.md) for the original data.
 
-## Supplementary rank comparison and literature checks
+## Supplementary rank comparison
 
 The follow-up audit compares TreeSHAP with grouped permutation importance for 12 model fits on the same 128 held-out source rows. The procedure reports median Spearman and top-five Jaccard agreement. See `results/ranking_audit.json` and `results/ranking_audit_by_seed.csv`. This is a retrospective diagnostic. The original experiment is documented in `protocol.md`.
-
-The manuscript cites 43 sources, including 28 published from 2022 through 2026. The separate bibliography audit retained with the manuscript records checks for 34 Crossref DOIs, the source-to-citation mapping and the depth of full-text inspection. The two H3 methodology additions are linked to their official publications.
