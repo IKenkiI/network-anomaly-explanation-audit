@@ -4,8 +4,7 @@ import argparse
 import json
 import os
 import platform
-import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
@@ -13,12 +12,27 @@ import numpy as np
 import pandas as pd
 
 from data_prep import COMMON, ID_FIELDS, RICH, SEED, make_cohorts
-from evaluation import SEEDS, TREES, aggregate, encode, faithfulness, forest, metrics, paired_blocks, paired_training, shap_groups, stability
+from evaluation import (
+    SEEDS,
+    TREES,
+    aggregate,
+    encode,
+    faithfulness,
+    forest,
+    metrics,
+    paired_blocks,
+    shap_groups,
+    stability,
+)
+from transfer_stats import paired_training
 
 
 def run(private, output, pilot=False):
     meta = json.loads((private / 'cohorts.json').read_text())
-    load = lambda name: pd.read_parquet(private / f'{name}.parquet')
+
+    def load(name):
+        return pd.read_parquet(private / f'{name}.parquet')
+
     train, cal = load('train'), load('calibrate')
     source = load('pilot_source' if pilot else 'source_test')
     target = load('pilot_target' if pilot else 'target_test')
@@ -67,7 +81,7 @@ def run(private, output, pilot=False):
     out = {'pilot': pilot, 'cohorts': meta, 'seeds': list(seeds), 'protocol_seed': SEED,
            'trees': TREES, 'h1_source_anchors': len(anchors), 'h1': stability(importances), 'h2': h2, 'h3': h3,
            'holm_p': corrected, 'runs': records,
-           'environment': {'date_utc': datetime.now(timezone.utc).isoformat(),
+           'environment': {'date_utc': datetime.now(UTC).isoformat(),
                            'machine': platform.machine(), 'os': platform.platform(), 'python': platform.python_version(),
                            'packages': {p: version(p) for p in ('numpy', 'pandas', 'scipy', 'scikit-learn',
                                                                 'shap', 'lime', 'pyarrow', 'matplotlib')}}}
@@ -91,8 +105,8 @@ if __name__ == '__main__':
         (args.private_work / 'cohorts.json').write_text(json.dumps(meta, indent=2) + '\n')
     run(args.private_work, args.output, args.pilot)
     if not args.pilot:
-        from visuals import create_figure, write_table
-        create_figure(args.output)
-        write_table(args.output)
         from ranking_audit import run as run_ranking_audit
+        from visuals import write_reports
+
+        write_reports(args.output)
         run_ranking_audit(args.private_work, args.output)

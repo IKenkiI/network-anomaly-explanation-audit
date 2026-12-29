@@ -65,13 +65,19 @@ def run(private_work, output):
         print(f'Finished rank comparison {len(results)}/{len(SEEDS)}.', flush=True)
     rhos = [row['spearman'] for row in results if row['spearman'] is not None]
     similarity = [row['top5_jaccard'] for row in results]
-    report = dict(anchors=len(examples), positive=int(examples['label'].sum()),
-                  runs=len(results), repetitions=REPEATS, metric='balanced_accuracy',
-                  spearman_median=float(np.median(rhos)) if rhos else None,
-                  spearman_range=[min(rhos), max(rhos)] if rhos else None,
-                  undefined_correlations=len(SEEDS) - len(rhos), jaccard_median=float(np.median(similarity)),
-                  metadata_shap_at_least_two=sum(row['metadata_in_shap_top5'] >= 2 for row in results),
-                  metadata_permutation_at_least_two=sum(row['metadata_in_permutation_top5'] >= 2 for row in results))
+    report = {
+        'anchors': len(examples),
+        'positive': int(examples['label'].sum()),
+        'runs': len(results),
+        'repetitions': REPEATS,
+        'metric': 'balanced_accuracy',
+        'spearman_median': float(np.median(rhos)) if rhos else None,
+        'spearman_range': [min(rhos), max(rhos)] if rhos else None,
+        'undefined_correlations': len(SEEDS) - len(rhos),
+        'jaccard_median': float(np.median(similarity)),
+        'metadata_shap_at_least_two': sum(row['metadata_in_shap_top5'] >= 2 for row in results),
+        'metadata_permutation_at_least_two': sum(row['metadata_in_permutation_top5'] >= 2 for row in results),
+    }
     output.mkdir(parents=True, exist_ok=True)
     (output / 'ranking_audit.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     with (output / 'ranking_audit_by_seed.csv').open('w', encoding='utf-8', newline='') as table:

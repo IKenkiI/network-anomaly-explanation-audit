@@ -9,5 +9,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY input_manifest.json download_inputs.py ./
-COPY data_prep.py evaluation.py insertion_audit.py run_all.py visuals.py ranking_audit.py ./
+COPY data_prep.py evaluation.py insertion_audit.py run_all.py visuals.py ranking_audit.py transfer_stats.py ./
 ENTRYPOINT ["python", "-B", "run_all.py"]

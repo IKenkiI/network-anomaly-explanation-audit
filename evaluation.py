@@ -10,11 +10,16 @@ from lime.lime_base import LimeBase
 from scipy import stats
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-from sklearn.metrics import accuracy_score, average_precision_score, balanced_accuracy_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    balanced_accuracy_score,
+    roc_auc_score,
+)
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
-from data_prep import COMMON, ID_FIELDS, RICH, SEED
+from data_prep import ID_FIELDS, RICH, SEED
 from insertion_audit import evaluate_curves
 
 SEEDS = tuple(range(15050, 15062))
@@ -31,7 +36,10 @@ def encode(frame, fields):
                                        sparse_output=False, dtype=np.float32), cats),
     ])
     transformer.fit(frame)
-    transform = lambda rows: np.asarray(transformer.transform(rows), dtype=np.float32)
+
+    def transform(rows):
+        return np.asarray(transformer.transform(rows), dtype=np.float32)
+
     mapping = {f: [i] for i, f in enumerate(nums)}
     offset = len(nums)
     cat = transformer.named_transformers_['categorical']
@@ -51,10 +59,12 @@ def forest(train, labels, seed):
 
 
 def metrics(labels, scores):
-    return dict(accuracy=float(accuracy_score(labels, scores >= .5)),
-                balanced_accuracy=float(balanced_accuracy_score(labels, scores >= .5)),
-                average_precision=float(average_precision_score(labels, scores)),
-                roc_auc=float(roc_auc_score(labels, scores)))
+    return {
+        'accuracy': float(accuracy_score(labels, scores >= .5)),
+        'balanced_accuracy': float(balanced_accuracy_score(labels, scores >= .5)),
+        'average_precision': float(average_precision_score(labels, scores)),
+        'roc_auc': float(roc_auc_score(labels, scores)),
+    }
 
 
 def shap_groups(model, inputs, groups):
@@ -91,10 +101,14 @@ def stability(importances):
         'length_variation': 'Packet size variation', 'flag_syn': 'Flag summaries', 'flag_ack': 'Flag summaries',
     }
     top_categories = Counter(categories[field] for order in top for field in order)
-    return dict(runs=len(ranks), two_or_more=int(sum(n >= 2 for n in metadata_counts)),
-                median_spearman=float(np.median(rho)) if rho else None,
-                median_top5_jaccard=float(np.median(overlap)) if overlap else None,
-                metadata_count_each=metadata_counts, top5_slots_by_category=dict(sorted(top_categories.items())))
+    return {
+        'runs': len(ranks),
+        'two_or_more': int(sum(n >= 2 for n in metadata_counts)),
+        'median_spearman': float(np.median(rho)) if rho else None,
+        'median_top5_jaccard': float(np.median(overlap)) if overlap else None,
+        'metadata_count_each': metadata_counts,
+        'top5_slots_by_category': dict(sorted(top_categories.items())),
+    }
 
 
 def paired_blocks(deltas, blocks, seed):
@@ -109,22 +123,6 @@ def paired_blocks(deltas, blocks, seed):
     return {'blocks': n, 'ci95': np.quantile(samples, [.025, .975]).tolist(), 'p_signflip': float(p)}
 
 
-def paired_training(deltas):
-    values = np.array(deltas)
-    significance = stats.ttest_1samp(values, 0.0)
-    margin = stats.t.ppf(.975, len(values)-1) * stats.sem(values)
-    lo, hi = (values.mean() - margin, values.mean() + margin)
-    sd = values.std(ddof=1)
-    gains, losses = int((values > 0).sum()), int((values < 0).sum())
-    sign_p = stats.binomtest(gains, gains + losses).pvalue if gains + losses else 1.0
-    return {'mean': float(values.mean()), 'ci95': [float(lo), float(hi)],
-            't': float(significance.statistic) if sd else None,
-            'p': float(significance.pvalue) if sd else (0.0 if values.mean() else 1.0),
-            'dz': float(values.mean()/sd) if sd else None,
-            'shapiro_p': float(stats.shapiro(values).pvalue) if sd else 1.0,
-            'sign_test_sensitivity': {'gains': gains, 'losses': losses, 'p': float(sign_p)}}
-
-
 def lime_observed(pool, scores, anchors, anchor_scores, groups):
     scaler = StandardScaler().fit(pool)
     observed, centers = scaler.transform(pool), scaler.transform(anchors)
@@ -135,7 +133,7 @@ def lime_observed(pool, scores, anchors, anchor_scores, groups):
     baseline = np.mean(observed, axis=0)
     for center, score, distance, neighbors in zip(centers, anchor_scores, distances, indices, strict=True):
         bandwidth = max(float(np.median(distance)), .05)
-        local = LimeBase(lambda d: np.exp(-np.square(d / bandwidth)), random_state=SEED)
+        local = LimeBase(lambda d, width=bandwidth: np.exp(-np.square(d / width)), random_state=SEED)
         x = np.concatenate([center[None, :], observed[neighbors]], axis=0)
         y = np.concatenate([[score], scores[neighbors]])[:, None]
         _, weights, fit, _ = local.explain_instance_with_data(
